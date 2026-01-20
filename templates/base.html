@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %} {% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+  <div class="container-fluid ">
+      <a class="navbar-brand" href="/">
+    <img src="https://scontent.ftbs4-2.fna.fbcdn.net/v/t1.15752-9/612806558_1798949720764877_3622381231268877013_n.png?_nc_cat=111&ccb=1-7&_nc_sid=9f807c&_nc_ohc=-3qn6cEbMNcQ7kNvwHqkRhH&_nc_oc=AdkZlCzceBOSWTcQhz2ioehEYC9V8oYS7VZMIZweGXevQDKIhjRlawZ_4S-vQjYNsAc&_nc_zt=23&_nc_ht=scontent.ftbs4-2.fna&oh=03_Q7cD4QHHpBroHsq7B9XeNDDERS0NaQngvcNLTW6X6NlyBRTpFg&oe=698C5A07" width="170" height="40" alt="">
+  </a>
+      <a class="navbar-brand" href="https://tbcbank.ge/ka/tbc-education">
+    <img src="https://scontent.ftbs4-2.fna.fbcdn.net/v/t1.15752-9/410670275_1425209871737731_4569188426008027640_n.png?_nc_cat=105&ccb=1-7&_nc_sid=9f807c&_nc_ohc=KvPkRhjPwA8Q7kNvwGHIJE8&_nc_oc=AdmGHeZSzm-DAFxirxjsDeNEKz1ViffTRztnI7z-6Zwc9NawvpI-3U0-T1EMvKPGJBE&_nc_zt=23&_nc_ht=scontent.ftbs4-2.fna&oh=03_Q7cD4QEBrLzCYBfblZI17CaYm2KKpy-ro5KDvXMFZIRflBF5Og&oe=698C7FEF" width="130" height="40" alt="">
+      </a>
+      {% if current_user.is_authenticated %}
+          <a class="navbar-brand" href="/cart">
+    <img src="https://www.freepnglogos.com/uploads/shopping-cart-png/shopping-cart-royal-brites-poster-foam-board-photo-paper-royal-lace-19.png" width="85" height="40" alt="">
+
+  </a>
+      {%endif%}
+
+
+
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+      </ul>
+
+        {% if current_user.role == "admin" %}
+          <a class="btn btn-outline-light" href="/create_product">პროდუქტის შექმნა</a>
+          {% endif %}
+        {% if current_user.is_authenticated %}
+
+          <div class="row mx-3 my-1">
+             Hello, {{ current_user.username}}
+          </div>
+          {%endif%}
+
+
+      <form class="d-flex">
+
+        <div class="btn-group">
+            {% if current_user.is_authenticated %}
+            <a class="btn btn-outline-light" href="/logout" type="button">გამოსვლა</a>
+            {% else %}
+
+            <a class="btn btn-outline-light" href="/login" type="button">შესვლა</a>
+          <a class="btn btn-outline-light" href="/register" type="button">რეგისტრაცია</a>
+
+            {%endif%}
+        </div>
+
+
+      </form>
+    </div>
+  </div>
+</nav>
+
+<div class="container-md border rounded shadow-lg mt-3">
+    {% with messages=get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }}">
+        {{message}}
+    </div>
+    {% endfor %}
+    {% endwith %}
+    {% block body %}
+    {% endblock %}
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

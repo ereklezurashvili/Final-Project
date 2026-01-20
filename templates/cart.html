@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}
+cart
+{% endblock %}
+
+{% block body %}
+<h2>შენი კალათა</h2>
+
+{% if cart_items %}
+  {% for item in cart_items %}
+    <div>
+      <img src="{{ item.product.img }}" width="80">
+      <strong>{{ item.product.name }}</strong><br>
+      {{ item.qty }} × {{ item.product.price }}<br>
+      ჯამი: {{ item.subtotal }}ლ
+      <a href="/remove/{{ item.product.id }}" class="btn btn-danger">წაშლა</a>
+    </div>
+    <hr>
+  {% endfor %}
+
+  <h3>ჯამი: {{ total }}ლ</h3>
+<div class="btn-group">
+    <a class="btn btn-outline-primary" href="/" type="button">ყიდვა</a>
+    <a class="btn btn-outline-danger" href="/clear-cart" type="button">კალათის გასუფთავება</a>
+</div>
+{% else %}
+  <p>კალათა ცარიელია</p>
+{% endif %}
+
+
+
+{% endblock %}

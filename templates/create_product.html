@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}
+create_product
+{% endblock %}
+
+
+{% block body %}
+
+
+<form class="row g-2 mt-1" method="post" enctype="multipart/form-data">
+    {{form.hidden_tag()}}
+
+
+        <div class="col-4 offset-4 my-2">
+            <div class="row mt-4">
+                {{ form.name.label }}
+                {{ form.name(class="form-control") }}
+            </div>
+            <div class="row mt-4">
+                {{ form.price.label }}
+                {{ form.price(class="form-control") }}
+            </div>
+            <div class="row mt-4">
+                {{ form.img.label }}
+                {{ form.img(class="form-control") }}
+            </div>
+            <div class="row mt-4">
+                {{ form.category.label }}
+                {{ form.category(class="form-control") }}
+            </div>
+            <div class="row mt-5">
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+
+        </div>
+    </form>
+
+{% endblock %}
+

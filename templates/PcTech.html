@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}
+main page
+{% endblock %}
+
+
+{% block body %}
+    <div class="row g-1 mt-1">
+        <div class="col-12">
+            <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://imgstore.alta.ge/images/b90fdb90-0215-4097-a8f6-a2bdb2055eb29966aca1-d0a0-41a1-95e1-3a47114e610b.png" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://imgstore.alta.ge/images/da06f0c2-8bc5-4258-bf2c-d793ea9e90c3876ea499-31ee-4312-bd6d-a3d2095eabf7.png" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://imgstore.alta.ge/images/7b498ee8-e864-492a-a437-c0f2b4dd6984f047b3e0-3aac-4dea-afd9-f17a3814c041.png" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+        </div>
+    </div>
+    <div class="row mt-5">
+
+    </div>
+    <div class="row mt-5">
+        <h2>მაუსები</h2>
+    </div>
+    <div class="row mt-3 gx-1">
+        {% for product in products %}
+        {% if product['category']==1 %}
+
+        <div class="col">
+            <div class="card" style="width: 18rem;">
+  <img src="{{product['img']}}" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">{{product['name']}}</h5>
+    <p class="text-danger">{{product['price']}}0ლ</p>
+    <a {% if current_user.is_authenticated %} href="/add/{{ product['id'] }}" {%else%}href="/" {%endif%} class="btn btn-primary">კალათაში დამატება</a>
+      {% if current_user.role=="admin"%}
+      <a href="/delete_product/{{product['id']}}" class="btn btn-danger">წაშლა</a>
+      {%endif%}
+
+  </div>
+        </div>
+            </div>
+        {%endif%}
+        {%endfor%}
+    </div>
+<div class="row mt-5">
+
+    </div>
+    <div class="row mt-5">
+        <h2>კლავიატურები</h2>
+    </div>
+    <div class="row mt-3 gx-1">
+        {% for product in products %}
+        {% if product['category']==2 %}
+
+        <div class="col">
+            <div class="card" style="width: 18rem;">
+  <img src="{{product['img']}}" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">{{product['name']}}</h5>
+    <p class="text-danger">{{product['price']}}0ლ</p>
+    <a {% if current_user.is_authenticated %} href="/add/{{ product['id'] }}" {%else%}href="/" {%endif%} class="btn btn-primary">კალათაში დამატება</a>
+      {% if current_user.role=="admin"%}
+      <a href="/delete_product/{{product['id']}}" class="btn btn-danger">წაშლა</a>
+      {%endif%}
+
+  </div>
+        </div>
+            </div>
+        {%endif%}
+        {%endfor%}
+    </div>
+<div class="row mt-5">
+
+    </div>
+    <div class="row mt-5">
+        <h2>ყურსასმენები</h2>
+    </div>
+    <div class="row mt-3 gx-1">
+        {% for product in products %}
+        {% if product['category']==3 %}
+
+        <div class="col">
+            <div class="card" style="width: 18rem;">
+  <img src="{{product['img']}}" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">{{product['name']}}</h5>
+    <p class="text-danger">{{product['price']}}0ლ</p>
+    <a {% if current_user.is_authenticated %} href="/add/{{ product['id'] }}" {%else%}href="/" {%endif%} class="btn btn-primary">კალათაში დამატება</a>
+      {% if current_user.role=="admin"%}
+      <a href="/delete_product/{{product['id']}}" class="btn btn-danger">წაშლა</a>
+      {%endif%}
+
+  </div>
+        </div>
+            </div>
+        {%endif%}
+        {%endfor%}
+    </div>
+<div class="row mt-5">
+
+    </div>
+    <div class="row mt-5">
+        <h2>მაუსპადები</h2>
+    </div>
+    <div class="row mt-3 gx-1">
+        {% for product in products %}
+        {% if product['category']==4 %}
+
+        <div class="col">
+            <div class="card" style="width: 18rem;">
+  <img src="{{product['img']}}" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">{{product['name']}}</h5>
+    <p class="text-danger">{{product['price']}}0ლ</p>
+    <a {% if current_user.is_authenticated %} href="/add/{{ product['id'] }}" {%else%}href="/" {%endif%} class="btn btn-primary">კალათაში დამატება</a>
+      {% if current_user.role=="admin"%}
+      <a href="/delete_product/{{product['id']}}" class="btn btn-danger">წაშლა</a>
+      {%endif%}
+
+  </div>
+        </div>
+            </div>
+        {%endif%}
+        {%endfor%}
+    </div>
+<div class="row mt-5">
+
+    </div>
+    <div class="row mt-5">
+        <h2>მიკროფონები</h2>
+    </div>
+    <div class="row mt-3 gx-1">
+        {% for product in products %}
+        {% if product['category']==5 %}
+
+        <div class="col">
+            <div class="card" style="width: 18rem;">
+  <img src="{{product['img']}}" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">{{product['name']}}</h5>
+    <p class="text-danger">{{product['price']}}0ლ</p>
+    <a {% if current_user.is_authenticated %} href="/add/{{ product['id'] }}" {%else%}href="/" {%endif%} class="btn btn-primary">კალათაში დამატება</a>
+      {% if current_user.role=="admin"%}
+      <a href="/delete_product/{{product['id']}}" class="btn btn-danger">წაშლა</a>
+      {%endif%}
+
+  </div>
+        </div>
+            </div>
+        {%endif%}
+        {%endfor%}
+    </div>
+
+{% endblock %}
+
+
+
+
+
+
+
